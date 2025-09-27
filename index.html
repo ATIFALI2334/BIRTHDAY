@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday 🎂</title>
+  <style>
+    :root{
+      --bg1:#1f2440;
+      --bg2:#5a2a83;
+      --accent:#ffd166;
+      --card:#0f1724aa;
+      --glass: rgba(255,255,255,0.06);
+    }
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#fff}
+    body{
+      background: radial-gradient(1200px 600px at 10% 10%, #3b3870 0%, transparent 20%),
+                  radial-gradient(900px 400px at 90% 70%, #4b2f6b 0%, transparent 20%),
+                  linear-gradient(120deg,var(--bg1),var(--bg2));
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:30px;
+    }
+
+    /* Container card */
+    .card{
+      width:min(980px,95vw);
+      min-height:520px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:18px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      position:relative;
+      overflow:hidden;
+      padding:36px;
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:24px;
+      align-items:center;
+      backdrop-filter: blur(6px) saturate(1.1);
+    }
+
+    /* left area: greeting */
+    .greeting{
+      padding:12px 18px;
+    }
+    .title{
+      font-size:36px;
+      margin:0 0 8px 0;
+      letter-spacing:0.6px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .subtitle{
+      color: #e6e6f2;
+      opacity:0.9;
+      margin-top:0;
+      margin-bottom:18px;
+    }
+    .message{
+      font-size:18px;
+      line-height:1.5;
+      color:#f6f6ff;
+      background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.00));
+      padding:16px;
+      border-radius:12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+      max-width:760px;
+    }
+
+    /* right area: visuals */
+    .visual{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      padding:8px;
+    }
+
+    /* Cake area */
+    .cake-wrap{
+      width:260px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+    /* small glow behind cake */
+    .cake-glow{
+      position:absolute;
+      width:220px;height:120px;
+      border-radius:50%;
+      background: radial-gradient(closest-side, rgba(255,200,120,0.14), transparent 60%);
+      filter: blur(18px);
+      z-index:0;
+      top:40px;
+    }
+
+    /* Balloons */
+    .balloons{
+      position:absolute;
+      left:-20px; top: -40px;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+    }
+    .balloon{
+      position:absolute;
+      width:56px;height:78px;
+      border-radius:50% 50% 48% 48%;
+      transform-origin:center bottom;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.35), inset 0 6px 16px rgba(255,255,255,0.06);
+      animation: float 6s ease-in-out infinite;
+    }
+    .balloon:after{ /* string */
+      content:"";
+      position:absolute;
+      width:2px;height:60px;
+      background: rgba(255,255,255,0.08);
+      bottom:-58px;
+      left:50%;
+      transform:translateX(-50%);
+      border-radius:2px;
+    }
+    .b1{ left:18%; top:10%; background:#ff7b7b; animation-delay:0s; animation-duration:6s;}
+    .b2{ left:6%; top:30%; background:#ffd166; animation-delay:0.8s; animation-duration:7s;}
+    .b3{ right:8%; top:12%; background:#8ecae6; animation-delay:0.4s; animation-duration:5.5s;}
+    .b4{ right:20%; top:34%; background:#bde0a8; animation-delay:1.3s; animation-duration:6.8s;}
+    .b5{ left:45%; top:-6%; background:#c084fc; animation-delay:2s; animation-duration:8s;}
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(-3deg) }
+      50% { transform: translateY(-28px) rotate(3deg) }
+      100% { transform: translateY(0) rotate(-3deg) }
+    }
+
+    /* Cake SVG sizing */
+    svg.cake { width:240px; height:auto; z-index:2; }
+
+    /* Candle flame flicker */
+    .flame { transform-origin:center bottom; animation: flicker 600ms infinite; filter: drop-shadow(0 6px 6px rgba(255,176,0,0.14)); }
+    @keyframes flicker {
+      0% { transform: translateY(0) scaleY(1) }
+      30% { transform: translateY(-1px) scaleY(1.06) }
+      60% { transform: translateY(1px) scaleY(0.96) }
+      100% { transform: translateY(0) scaleY(1) }
+    }
+
+    /* controls & audio */
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .btn{
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.06);
+      padding:10px 14px;
+      border-radius:10px;
+      color: #fff;
+      cursor:pointer;
+      font-weight:600;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    .btn:active{ transform: translateY(1px) }
+
+    /* small footer */
+    .footer{
+      position:absolute;
+      left:18px; bottom:14px;
+      font-size:13px; color: rgba(255,255,255,0.6);
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{ grid-template-columns: 1fr; padding:20px; min-height:640px; gap:28px;}
+      .visual{order:-1}
+      .balloons{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-label="Birthday greeting">
+    <div class="greeting">
+      <h1 class="title">🎉 Happy Birthday!</h1>
+      <p class="subtitle">A little page to celebrate — lights, cake, balloons and a song</p>
+
+      <div class="message" id="messageBox" contenteditable="true" aria-label="Birthday message">
+        Dear <strong>[Name]</strong>,<br><br>
+        Wishing you a day filled with love, laughter, and your favorite slice of cake. May this year bring you exciting adventures and wonderful memories. Keep shining — the best is yet to come! ✨🎂
+        <br><br>With love,<br><em>[From]</em>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="controls" aria-hidden="false">
+        <button class="btn" id="playBtn" title="Play/Pause song">▶ Play Song</button>
+        <button class="btn" id="surpriseBtn" title="Show/hide candle glow">🕯 Toggle Candle Glow</button>
+        <label style="margin-left:auto; font-size:13px; color:rgba(255,255,255,0.78)">
+          Edit the text above — click to customize
+        </label>
+      </div>
+    </div>
+
+    <div class="visual" aria-hidden="false">
+      <div class="cake-wrap" aria-hidden="true">
+        <div class="cake-glow" id="cakeGlow"></div>
+
+        <!-- Simple decorative cake SVG with candle and flickering flame -->
+        <svg class="cake" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Birthday cake">
+          <!-- plate -->
+          <ellipse cx="150" cy="220" rx="100" ry="15" fill="rgba(0,0,0,0.35)"/>
+          <!-- bottom cake layer -->
+          <rect x="45" y="110" width="210" height="70" rx="12" fill="#7b3f6f"/>
+          <!-- frosting -->
+          <path d="M45 120 q30 -30 60 0 t60 0 t60 0 v10 h-180 z" fill="#ff9fb1" opacity="0.95"/>
+          <!-- top cake layer -->
+          <rect x="70" y="78" width="160" height="42" rx="10" fill="#be5b9d"/>
+          <!-- candle -->
+          <rect x="144" y="28" width="12" height="60" rx="4" fill="#fff8c8"/>
+          <!-- flame group -->
+          <g class="flame">
+            <path d="M150 22 c6 6 8 14 2 24 c-6 -10 -8 -18 -2 -24z" fill="#ffd166"/>
+            <path d="M150 18 c4 4 5 9 1 16 c-4 -7 -5 -12 -1 -16z" fill="#ff9b4a"/>
+          </g>
+          <!-- decoration sprinkles -->
+          <circle cx="100" cy="150" r="4" fill="#fff"/>
+          <circle cx="170" cy="145" r="3.5" fill="#ffd166"/>
+          <circle cx="130" cy="160" r="3.5" fill="#8ecae6"/>
+        </svg>
+
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div style="text-align:center;">
+          <div style="font-size:13px; color:rgba(255,255,255,0.75)">Make a wish</div>
+          <div style="font-weight:700; font-size:20px; margin-top:6px">Blow the candle ✨</div>
+        </div>
+      </div>
+
+      <div style="height:8px"></div>
+
+      <!-- Audio: replace src with your audio file URL or path -->
+      <audio id="birthdayAudio" preload="none">
+        <source src="happy_birthday.mp3" type="audio/mpeg">
+        Your browser does not support the audio element. Replace "happy_birthday.mp3" with a valid URL.
+      </audio>
+
+    </div>
+
+    <!-- floating balloons -->
+    <div class="balloons" aria-hidden="true">
+      <div class="balloon b1"></div>
+      <div class="balloon b2"></div>
+      <div class="balloon b3"></div>
+      <div class="balloon b4"></div>
+      <div class="balloon b5"></div>
+    </div>
+
+    <div class="footer">Tip: Click the message to edit. Replace the audio file with your favorite birthday song.</div>
+  </div>
+
+  <script>
+    // Elements
+    const audio = document.getElementById('birthdayAudio');
+    const playBtn = document.getElementById('playBtn');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const cakeGlow = document.getElementById('cakeGlow');
+
+    // Play / Pause toggle
+    playBtn.addEventListener('click', () => {
+      if (!audio.src || audio.src.trim()==="" ) {
+        alert('No audio source found. Replace the "happy_birthday.mp3" in the HTML with a valid file or URL.');
+        return;
+      }
+      if (audio.paused) {
+        audio.play().catch(()=> {
+          // autoplay may be blocked - try to unmute or require user action
+          alert('Playback blocked by browser — please allow autoplay or press play again.');
+        });
+        playBtn.textContent = '⏸ Pause Song';
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶ Play Song';
+      }
+    });
+
+    // Toggle cake glow
+    let glowOn = true;
+    surpriseBtn.addEventListener('click', () => {
+      glowOn = !glowOn;
+      cakeGlow.style.display = glowOn ? 'block' : 'none';
+    });
+
+    // keyboard: space toggles play/pause for convenience (when focused inside page)
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        playBtn.click();
+      }
+    });
+
+    // Small accessibility: announce when audio ends
+    audio.addEventListener('ended', () => {
+      playBtn.textContent = '▶ Play Song';
+      alert('Song finished — feel free to play it again!');
+    });
+
+    // Make balloons random colors/shifts for subtle variation:
+    document.querySelectorAll('.balloon').forEach((b,i) => {
+      const hue = [330,45,200,110,270][i%5];
+      b.style.background = `linear-gradient(180deg, hsl(${hue} 85% 65%), hsl(${hue} 75% 50%))`;
+      b.style.transform = `rotate(${(i%2?6:-6)}deg)`;
+    });
+  </script>
+</body>
+</html>
